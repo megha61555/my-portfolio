@@ -1,0 +1,36 @@
+{
+    "sqltools.connections": [
+        {
+            "mysqlOptions": {
+                "authProtocol": "default",
+                "enableSsl": "Disabled"
+            },
+            "ssh": "Disabled",
+            "previewLimit": 50,
+            "server": "localhost",
+            "port": 3306,
+            "driver": "MySQL",
+            "name": "portfolio_local",
+            "username": "root",
+            "password": "Megha@1995",
+            "connectionTimeout": 50,
+            "database": "portfolio"
+        },
+        {
+            "mysqlOptions": {
+                "authProtocol": "xprotocol",
+                "enableSsl": "Disabled"
+            },
+            "ssh": "Disabled",
+            "previewLimit": 50,
+            "server": "localhost",
+            "port": 33060,
+            "driver": "MySQL",
+            "name": "local_megha",
+            "database": "megha",
+            "username": "root",
+            "connectionTimeout": 30,
+            "password": "Megha@1995"
+        }
+    ]
+}

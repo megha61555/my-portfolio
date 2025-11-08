@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body, html {
+    height: 100%;
+    font-family: 'Poppins', sans-serif;
+    overflow-y:auto;
+  }
+
+  /* Background video */
+  .video-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    filter: brightness(0.9) contrast(1.1);
+  }
+
+  /* Content layout */
+  .content {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #e0faff;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+    padding: 20px;
+  }
+
+  /* Glass card */
+  .card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 25px;
+    padding: 40px;
+    width: 70%;
+    max-width: 700px;
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+    animation: fadeIn 2s ease-in-out;
+  }
+
+  .card img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 15px rgba(255,255,255,0.5);
+    margin-bottom: 10px;
+  }
+
+  .card h2 {
+    font-size: 2.4em;
+    margin-bottom: 5px;
+    color: #c4ffff;
+  }
+
+  .card p {
+    font-size: 1.1em;
+    line-height: 1.6;
+    color: #f0ffff;
+  }
+
+  .btn-container {
+    margin-top: 5px;
+  }
+
+  a.btn {
+    display: inline-block;
+    margin: 8px;
+    padding: 10px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: 0.3s;
+    border: 2px solid rgba(0, 255, 255, 0.6);
+    color: #00ffff;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(3px);
+    font-weight: bold;
+  }
+
+  a.btn:hover {
+    background: rgba(0, 255, 255, 0.15);
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.7);
+    transform: scale(1.05);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+
+<!-- Background video -->
+<video autoplay muted loop playsinline class="video-bg">
+  <source src="{{ url_for('static', filename='water.mp4') }}" type="video/mp4">
+</video>
+
+<!-- Content -->
+<div class="content">
+  <div class="card">
+    <img src="{{ url_for('static', filename='images/profile.png') }}" alt="Profile Photo">
+
+    <h2>About Me 🌸</h2>
+    <p>
+      Hi! I'm <strong>Megha</strong> — a Python developer passionate about turning creative ideas into elegant applications.
+      I love working with Flask, databases, and APIs while blending technology with design.
+      Every project I build is a step forward in exploring this vast ocean of code 🌊.
+    </p>
+
+    <div class="btn-container">
+      <a href="/projects" class="btn">🚀 View My Projects</a>
+      <a href="{{ url_for('static', filename='resume/Megha_Resume.pdf') }}" class="btn" download>📄 Download Resume</a>
+      <a href="{{ url_for('index') }}" class="btn">← Back to Home</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="thankyou-container text-center mt-5">
+  <h1 class="display-5 text-success fade-in">🎉 Thank You!</h1>
+  <p class="lead mt-3 fade-in-delay">
+    Your message has been sent successfully. I'll get back to you soon!
+  </p>
+  <a href="{{ url_for('index') }}" class="btn btn-primary mt-4 fade-in-delay2">
+    ← Back to Home
+  </a>
+</div>
+
+<style>
+  body {
+    background: linear-gradient(135deg, #e0f7fa, #ffffff);
+    min-height: 100vh;
+    overflow: hidden;
+  }
+
+  .thankyou-container {
+    animation: fadeUp 1s ease-out;
+    position: relative;
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .fade-in {
+    animation: fadeIn 1.5s ease-in forwards;
+  }
+
+  .fade-in-delay {
+    opacity: 0;
+    animation: fadeIn 1.5s ease-in forwards;
+    animation-delay: 0.5s;
+  }
+
+  .fade-in-delay2 {
+    opacity: 0;
+    animation: fadeIn 1.5s ease-in forwards;
+    animation-delay: 1s;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Confetti pieces */
+  .confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background-color: #ff4081;
+    top: -10px;
+    z-index: 9999;
+    opacity: 0.8;
+    animation: fall linear forwards;
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(100vh) rotate(720deg);
+      opacity: 1;
+    }
+  }
+</style>
+
+<script>
+  // 🎊 Confetti animation
+  document.addEventListener("DOMContentLoaded", () => {
+    const colors = ["#ff4081", "#3f51b5", "#4caf50", "#ffeb3b", "#00bcd4", "#e91e63"];
+    for (let i = 0; i < 60; i++) {
+      const confetti = document.createElement("div");
+      confetti.classList.add("confetti");
+      confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+      confetti.style.left = Math.random() * 100 + "vw";
+      confetti.style.animationDuration = 2 + Math.random() * 3 + "s";
+      confetti.style.width = confetti.style.height = 5 + Math.random() * 8 + "px";
+      document.body.appendChild(confetti);
+
+      // Remove confetti after animation ends
+      confetti.addEventListener("animationend", () => confetti.remove());
+    }
+  });
+</script>
+{% endblock %}
